@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Steps — Trusted 24×7 Childcare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF5E8;
+    --paper-deep:#F3E9D4;
+    --sky:#C7E7F2;
+    --sky-deep:#98CFE3;
+    --pink:#F7CFDD;
+    --pink-deep:#F0A9C2;
+    --honey:#EAAE4D;
+    --honey-deep:#D4922E;
+    --meadow:#C6E4C4;
+    --meadow-deep:#9ECF9C;
+    --ink:#4A3A2E;
+    --ink-soft:#7A6656;
+    --white:#FFFEFA;
+    --shadow: 0 6px 0 rgba(74,58,46,0.12);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Quicksand', sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fredoka', sans-serif;
+    color:var(--ink);
+    margin:0;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  /* subtle floating dots texture */
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:1;
+    background-image: radial-gradient(rgba(74,58,46,0.035) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity:0.5;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,245,232,0.88);
+    backdrop-filter: blur(6px);
+    border-bottom:3px dashed rgba(74,58,46,0.15);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Fredoka';font-weight:600;font-size:1.35rem;}
+  .logo .pot{width:34px;height:34px;}
+  nav ul{list-style:none;display:flex;gap:28px;margin:0;padding:0;font-weight:600;font-size:0.98rem;}
+  nav ul a{text-decoration:none;position:relative;padding-bottom:3px;}
+  nav ul a:hover{color:var(--honey-deep);}
+  .nav-cta{
+    background:var(--honey);border:none;color:var(--white);font-family:'Fredoka';
+    font-weight:600;padding:10px 22px;border-radius:999px;cursor:pointer;
+    box-shadow:0 4px 0 var(--honey-deep);font-size:0.95rem;
+  }
+  .nav-cta:hover{transform:translateY(1px);box-shadow:0 3px 0 var(--honey-deep);}
+  @media(max-width:820px){ nav ul{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:70px 0 40px;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:40px;align-items:center;}
+  @media(max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--pink);color:#8a3f57;font-weight:700;font-size:0.8rem;
+    padding:7px 16px;border-radius:999px;letter-spacing:0.02em;
+    border:2px solid var(--pink-deep);
+  }
+  .hero h1{font-size:3.3rem;line-height:1.08;margin:20px 0 18px;font-weight:600;}
+  .hero h1 span{color:var(--honey-deep);position:relative;white-space:nowrap;}
+  .hero h1 .underline{
+    position:absolute;left:0;right:0;bottom:-6px;height:10px;
+    background:var(--sky-deep);opacity:0.55;z-index:-1;border-radius:6px;
+  }
+  .hero p.lede{font-size:1.15rem;color:var(--ink-soft);max-width:480px;line-height:1.6;margin-bottom:28px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--honey);color:var(--white);border:none;font-family:'Fredoka';font-weight:600;
+    padding:15px 28px;border-radius:999px;font-size:1rem;cursor:pointer;box-shadow:0 5px 0 var(--honey-deep);
+  }
+  .btn-primary:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--honey-deep);}
+  .btn-secondary{
+    background:var(--white);color:var(--ink);border:2px solid var(--sky-deep);font-family:'Fredoka';font-weight:600;
+    padding:13px 26px;border-radius:999px;font-size:1rem;cursor:pointer;
+  }
+  .btn-secondary:hover{background:var(--sky);}
+
+  .hero-art{position:relative;height:420px;}
+  .hero-art svg{position:absolute;inset:0;width:100%;height:100%;}
+  .float{animation:bob 4.5s ease-in-out infinite;}
+  .float2{animation:bob 5.5s ease-in-out infinite; animation-delay:-2s;}
+  @keyframes bob{0%,100%{transform:translateY(0px);}50%{transform:translateY(-14px);}}
+  @media (prefers-reduced-motion: reduce){ .float,.float2{animation:none;} }
+
+  .trust-strip{display:flex;gap:34px;flex-wrap:wrap;margin-top:46px;padding-top:26px;border-top:3px dotted rgba(74,58,46,0.18);}
+  .trust-strip div{font-size:0.92rem;color:var(--ink-soft);font-weight:600;display:flex;gap:8px;align-items:center;}
+
+  /* ---------- SCALLOP DIVIDERS ---------- */
+  .scallop{width:100%;height:46px;display:block;position:relative;z-index:2;margin-top:-1px;}
+
+  /* ---------- SECTION SHELLS ---------- */
+  section{position:relative;padding:80px 0;}
+  .section-sky{background:var(--sky);}
+  .section-pink{background:var(--pink);}
+  .section-paper{background:var(--paper);}
+  .section-meadow{background:var(--meadow);}
+
+  .kicker{font-family:'Fredoka';font-weight:600;color:var(--honey-deep);font-size:0.95rem;letter-spacing:0.03em;margin-bottom:10px;display:block;}
+  .section-title{font-size:2.3rem;font-weight:600;margin-bottom:16px;max-width:640px;}
+  .section-sub{color:var(--ink-soft);max-width:560px;font-size:1.05rem;line-height:1.6;margin-bottom:44px;}
+
+  /* ---------- PROBLEM: storybook page flip ---------- */
+  .story-page{
+    background:var(--white);border-radius:26px;padding:44px;
+    box-shadow:0 14px 0 rgba(74,58,46,0.08), 0 0 0 3px rgba(74,58,46,0.06) inset;
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;
+  }
+  @media(max-width:820px){ .story-page{grid-template-columns:1fr;} }
+  .old-way li, .new-way li{list-style:none;padding:10px 0 10px 34px;position:relative;font-weight:600;line-height:1.4;}
+  .old-way li::before{content:"✗";position:absolute;left:0;top:10px;color:#c88;font-weight:700;}
+  .old-way li{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:rgba(200,120,120,0.5);}
+  .new-way li::before{content:"✓";position:absolute;left:0;top:10px;color:var(--meadow-deep);font-weight:700;background:var(--meadow);width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;top:8px;}
+  .story-page h3{font-size:1.2rem;margin-bottom:14px;}
+
+  /* ---------- CARDS GRID ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+  .card{
+    background:var(--white);border-radius:22px;padding:30px 26px;
+    box-shadow:var(--shadow), 0 0 0 3px rgba(74,58,46,0.05) inset;
+    transition:transform .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);}
+  .card .ic{
+    width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+    font-size:1.6rem;margin-bottom:16px;
+  }
+  .ic-blue{background:var(--sky);}
+  .ic-pink{background:var(--pink);}
+  .ic-honey{background:#FBE4C0;}
+  .ic-green{background:var(--meadow);}
+  .card h4{font-family:'Fredoka';font-size:1.12rem;margin-bottom:8px;font-weight:600;}
+  .card p{margin:0;color:var(--ink-soft);font-size:0.95rem;line-height:1.55;}
+
+  /* ---------- TABS parent/provider/admin ---------- */
+  .audience-tabs{display:flex;gap:10px;margin-bottom:38px;flex-wrap:wrap;}
+  .tab-btn{
+    font-family:'Fredoka';font-weight:600;background:var(--white);border:2px solid rgba(74,58,46,0.12);
+    padding:10px 22px;border-radius:999px;cursor:pointer;font-size:0.95rem;color:var(--ink-soft);
+  }
+  .tab-btn.active{background:var(--honey);color:var(--white);border-color:var(--honey-deep);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  /* ---------- PATH / HOW IT WORKS ---------- */
+  .path-wrap{position:relative;padding:20px 0;}
+  .path-line{
+    position:absolute;top:60px;left:0;right:0;height:6px;
+    background-repeat:repeat-x;background-size:26px 6px;
+    background-image:linear-gradient(90deg, var(--honey) 0 14px, transparent 14px 26px);
+    z-index:0; border-radius:6px;
+  }
+  @media(max-width:900px){ .path-line{display:none;} }
+  .path-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;position:relative;z-index:1;}
+  @media(max-width:900px){ .path-steps{grid-template-columns:repeat(2,1fr);} }
+  @media(max-width:520px){ .path-steps{grid-template-columns:1fr;} }
+  .stone{
+    background:var(--white);border-radius:20px;padding:22px 16px;text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .stone .num{
+    width:40px;height:40px;border-radius:50%;background:var(--sky-deep);color:var(--white);
+    display:flex;align-items:center;justify-content:center;font-family:'Fredoka';font-weight:700;
+    margin:0 auto 12px;font-size:1.05rem;
+  }
+  .stone p{margin:0;font-weight:600;font-size:0.92rem;line-height:1.4;}
+
+  /* ---------- IMPACT ---------- */
+  .impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  @media(max-width:820px){ .impact-grid{grid-template-columns:repeat(2,1fr);} }
+  .impact-card{
+    background:var(--white);border-radius:20px;padding:28px 20px;text-align:center;box-shadow:var(--shadow);
+  }
+  .impact-card .emoji{font-size:2rem;margin-bottom:10px;}
+  .impact-card p{margin:0;font-weight:600;font-size:0.95rem;color:var(--ink-soft);}
+
+  /* ---------- FOOTER / CTA ---------- */
+  .cta-band{
+    background:var(--honey);border-radius:32px;padding:60px 48px;text-align:center;position:relative;overflow:hidden;
+    color:var(--white);
+  }
+  .cta-band h2{color:var(--white);font-size:2.1rem;margin-bottom:14px;}
+  .cta-band p{color:rgba(255,255,255,0.92);max-width:480px;margin:0 auto 30px;font-size:1.05rem;}
+  .cta-band .btn-primary{background:var(--white);color:var(--honey-deep);box-shadow:0 5px 0 rgba(255,255,255,0.55);}
+  .bunting{position:absolute;top:-2px;left:0;right:0;display:flex;justify-content:space-between;padding:0 20px;opacity:0.35;}
+  .bunting div{width:26px;height:34px;background:var(--white);clip-path:polygon(0 0,100% 0,50% 100%);}
+
+  footer{padding:50px 0 34px;text-align:center;color:var(--ink-soft);font-size:0.9rem;}
+  footer .logo{justify-content:center;margin-bottom:14px;}
+
+  /* ---------- NAV ACCOUNT AREA ---------- */
+  .nav-account{display:flex;align-items:center;gap:14px;}
+  .link-btn{
+    background:none;border:none;font-family:'Fredoka';font-weight:600;color:var(--ink);
+    cursor:pointer;font-size:0.95rem;padding:8px 4px;
+  }
+  .link-btn:hover{color:var(--honey-deep);}
+  #navGreeting{font-weight:600;font-size:0.9rem;color:var(--ink-soft);}
+  @media(max-width:600px){ #navGreeting{display:none !important;} }
+
+  /* ---------- MODALS (login / signup / booking) ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(74,58,46,0.45);
+    display:none;align-items:center;justify-content:center;z-index:200;padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-card{
+    background:var(--white);border-radius:24px;padding:36px;max-width:430px;width:100%;
+    max-height:88vh;overflow-y:auto;position:relative;box-shadow:0 18px 0 rgba(74,58,46,0.12);
+  }
+  .modal-close{
+    position:absolute;top:16px;right:16px;background:var(--paper-deep);border:none;
+    width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;color:var(--ink);
+    line-height:1;
+  }
+  .modal-close:hover{background:var(--sky);}
+  .modal-card h3{font-size:1.4rem;margin-bottom:6px;}
+  .modal-sub{color:var(--ink-soft);font-size:0.92rem;margin:0 0 18px;}
+  .modal-tabs{display:flex;gap:8px;margin-bottom:22px;}
+  .modal-tab{
+    flex:1;font-family:'Fredoka';font-weight:600;background:var(--paper-deep);border:2px solid transparent;
+    padding:10px;border-radius:999px;cursor:pointer;color:var(--ink-soft);font-size:0.92rem;
+  }
+  .modal-tab.active{background:var(--honey);color:var(--white);}
+  .modal-form{display:flex;flex-direction:column;gap:14px;}
+  .modal-form label{
+    font-weight:600;font-size:0.88rem;color:var(--ink-soft);display:flex;flex-direction:column;gap:6px;
+  }
+  .modal-form input, .modal-form select, .modal-form textarea{
+    font-family:'Quicksand',sans-serif;font-size:1rem;padding:11px 14px;border-radius:14px;
+    border:2px solid rgba(74,58,46,0.15);background:var(--paper);color:var(--ink);resize:vertical;
+  }
+  .modal-form input:focus, .modal-form select:focus, .modal-form textarea:focus{
+    outline:none;border-color:var(--sky-deep);
+  }
+  .modal-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .modal-error{color:#b23a4e;font-size:0.85rem;font-weight:600;min-height:1.1em;margin:0;}
+  .modal-hint{margin-top:18px;font-size:0.78rem;color:var(--ink-soft);text-align:center;line-height:1.5;}
+  .confirm-box{background:var(--meadow);border-radius:16px;padding:18px;font-weight:600;line-height:1.5;}
+  .mybookings-title{font-family:'Fredoka';font-size:0.95rem;margin:22px 0 10px;font-weight:600;}
+  .booking-item{
+    background:var(--paper);border-radius:14px;padding:12px 14px;font-size:0.88rem;
+    margin-bottom:8px;color:var(--ink-soft);font-weight:600;
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">
+      <svg class="pot" viewBox="0 0 48 48" fill="none">
+        <path d="M14 20h20l-2 20a4 4 0 0 1-4 3.6H20a4 4 0 0 1-4-3.6L14 20Z" fill="#EAAE4D"/>
+        <ellipse cx="24" cy="20" rx="10" ry="3.2" fill="#D4922E"/>
+        <path d="M20 8c0-2 1.8-3.5 4-3.5S28 6 28 8c0 1.6-1.2 2.4-2.2 3.2-1 .8-1.8 1.6-1.8 3" stroke="#D4922E" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      Little Steps
+    </div>
+    <ul>
+      <li><a href="#why">Why Little Steps</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#trust">Trust</a></li>
+    </ul>
+    <div class="nav-account">
+      <span id="navGreeting" style="display:none;"></span>
+      <button class="link-btn" id="loginNavBtn">Log in</button>
+      <button class="link-btn" id="logoutNavBtn" style="display:none;">Log out</button>
+      <button class="nav-cta" id="findCareBtn">Find care</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero section-paper">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">🌼 Now welcoming families &amp; centers</span>
+      <h1>Cozy, trusted care —<br>day or night, <span>always there</span></h1>
+      <p class="lede">Little Steps connects parents with verified daycares, crèches and caregivers, so someone gentle and reliable is always just a booking away — even at 3am.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" id="heroFindCaregiverBtn">Find a caregiver</button>
+        <button class="btn-secondary">List your center</button>
+      </div>
+
+      <div class="trust-strip">
+        <div>🛡️ Verified caregivers</div>
+        <div>🌙 Open 24×7</div>
+        <div>🗓️ Book by the hour, day or month</div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <svg viewBox="0 0 460 420" xmlns="http://www.w3.org/2000/svg">
+        <!-- sky blob -->
+        <circle cx="260" cy="180" r="170" fill="#C7E7F2"/>
+        <!-- clouds -->
+        <g class="float2">
+          <ellipse cx="90" cy="70" rx="46" ry="22" fill="#FFFEFA"/>
+          <ellipse cx="120" cy="58" rx="30" ry="18" fill="#FFFEFA"/>
+        </g>
+        <g class="float">
+          <ellipse cx="380" cy="120" rx="40" ry="19" fill="#FFFEFA"/>
+          <ellipse cx="405" cy="108" rx="24" ry="14" fill="#FFFEFA"/>
+        </g>
+        <!-- hot air balloon -->
+        <g class="float">
+          <path d="M270 90c40 0 62 34 62 66s-28 60-62 60-62-30-62-60 22-66 62-66Z" fill="#F0A9C2"/>
+          <path d="M270 90c40 0 62 34 62 66s-28 60-62 60" fill="none" stroke="#D98BA8" stroke-width="2" opacity="0.5"/>
+          <path d="M226 150c14 8 30 12 44 12s30-4 44-12" stroke="#D98BA8" stroke-width="2" fill="none" opacity="0.6"/>
+          <line x1="248" y1="212" x2="240" y2="248" stroke="#8a6a4a" stroke-width="2.5"/>
+          <line x1="292" y1="212" x2="300" y2="248" stroke="#8a6a4a" stroke-width="2.5"/>
+          <rect x="236" y="246" width="68" height="34" rx="8" fill="#EAAE4D"/>
+          <rect x="236" y="246" width="68" height="34" rx="8" fill="none" stroke="#D4922E" stroke-width="2"/>
+          <circle cx="270" cy="263" r="9" fill="#FBE4EC"/>
+        </g>
+        <!-- hill -->
+        <path d="M0 340c80-46 140-46 220-10s160 30 240-6v96H0v-80Z" fill="#C6E4C4"/>
+        <path d="M0 360c80-40 140-40 220-8s160 26 240-4v70H0v-58Z" fill="#9ECF9C"/>
+        <!-- tree -->
+        <g>
+          <rect x="55" y="330" width="10" height="34" fill="#B98A5C"/>
+          <circle cx="60" cy="310" r="26" fill="#9ECF9C"/>
+          <circle cx="40" cy="322" r="18" fill="#C6E4C4"/>
+          <circle cx="80" cy="322" r="18" fill="#C6E4C4"/>
+        </g>
+        <!-- small honeypot on ground -->
+        <g transform="translate(370,330)">
+          <path d="M0 10h30l-3 26a5 5 0 0 1-5 4.4H8A5 5 0 0 1 3 36L0 10Z" fill="#EAAE4D"/>
+          <ellipse cx="15" cy="10" rx="15" ry="4.2" fill="#D4922E"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<svg class="scallop" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,0 H1200 V20 Q1185,40 1170,20 Q1155,0 1140,20 Q1125,40 1110,20 Q1095,0 1080,20 Q1065,40 1050,20 Q1035,0 1020,20 Q1005,40 990,20 Q975,0 960,20 Q945,40 930,20 Q915,0 900,20 Q885,40 870,20 Q855,0 840,20 Q825,40 810,20 Q795,0 780,20 Q765,40 750,20 Q735,0 720,20 Q705,40 690,20 Q675,0 660,20 Q645,40 630,20 Q615,0 600,20 Q585,40 570,20 Q555,0 540,20 Q525,40 510,20 Q495,0 480,20 Q465,40 450,20 Q435,0 420,20 Q405,40 390,20 Q375,0 360,20 Q345,40 330,20 Q315,0 300,20 Q285,40 270,20 Q255,0 240,20 Q225,40 210,20 Q195,0 180,20 Q165,40 150,20 Q135,0 120,20 Q105,40 90,20 Q75,0 60,20 Q45,40 30,20 Q15,0 0,20 Z" fill="#C7E7F2"/></svg>
+
+<!-- WHY / PROBLEM -->
+<section id="why" class="section-sky">
+  <div class="wrap">
+    <span class="kicker">🐝 Why we started</span>
+    <h2 class="section-title">Finding safe childcare shouldn't feel like a scavenger hunt</h2>
+    <p class="section-sub">With more shift jobs, single-parent households and nuclear families, parents need round-the-clock care they can actually trust — not just a phone number and a hope.</p>
+
+    <div class="story-page">
+      <div>
+        <h3>🍂 The old way</h3>
+        <ul class="old-way">
+          <li>Phone calls &amp; word-of-mouth references</li>
+          <li>Little to no caregiver verification</li>
+          <li>No real-time availability visibility</li>
+          <li>Fixed hours that ignore night shifts</li>
+          <li>Fuzzy pricing &amp; safety standards</li>
+        </ul>
+      </div>
+      <div>
+        <h3>🌤️ The Little Steps way</h3>
+        <ul class="new-way">
+          <li>One trusted digital home for every option nearby</li>
+          <li>Every caregiver &amp; center verified before listing</li>
+          <li>Live availability, so you never book a full house</li>
+          <li>Genuine 24×7 support — day, night &amp; emergencies</li>
+          <li>Clear pricing plans and published safety standards</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="scallop" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,0 H1200 V20 Q1185,40 1170,20 Q1155,0 1140,20 Q1125,40 1110,20 Q1095,0 1080,20 Q1065,40 1050,20 Q1035,0 1020,20 Q1005,40 990,20 Q975,0 960,20 Q945,40 930,20 Q915,0 900,20 Q885,40 870,20 Q855,0 840,20 Q825,40 810,20 Q795,0 780,20 Q765,40 750,20 Q735,0 720,20 Q705,40 690,20 Q675,0 660,20 Q645,40 630,20 Q615,0 600,20 Q585,40 570,20 Q555,0 540,20 Q525,40 510,20 Q495,0 480,20 Q465,40 450,20 Q435,0 420,20 Q405,40 390,20 Q375,0 360,20 Q345,40 330,20 Q315,0 300,20 Q285,40 270,20 Q255,0 240,20 Q225,40 210,20 Q195,0 180,20 Q165,40 150,20 Q135,0 120,20 Q105,40 90,20 Q75,0 60,20 Q45,40 30,20 Q15,0 0,20 Z" fill="#FBF5E8"/></svg>
+
+<!-- OBJECTIVES -->
+<section class="section-paper">
+  <div class="wrap">
+    <span class="kicker">🎈 Our promise</span>
+    <h2 class="section-title">What Little Steps takes care of, so you don't have to</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="ic ic-blue">🏡</div>
+        <h4>A trusted home base</h4>
+        <p>One platform for 24×7 childcare — search, compare and book without a single cold call.</p>
+      </div>
+      <div class="card">
+        <div class="ic ic-pink">🔍</div>
+        <h4>Search &amp; compare, easily</h4>
+        <p>Filter centers by age group, timing and price until you find the right fit for your family.</p>
+      </div>
+      <div class="card">
+        <div class="ic ic-honey">🛡️</div>
+        <h4>Safety, verified</h4>
+        <p>Every caregiver and center is checked and monitored, so trust isn't just a promise — it's a process.</p>
+      </div>
+      <div class="card">
+        <div class="ic ic-green">📋</div>
+        <h4>Digitized, always up to date</h4>
+        <p>Daycare centers manage capacity and schedules digitally, so availability is always accurate.</p>
+      </div>
+      <div class="card">
+        <div class="ic ic-blue">⏱️</div>
+        <h4>Flexible, on your terms</h4>
+        <p>Book by the hour, the day, or the month — whatever your week actually looks like.</p>
+      </div>
+      <div class="card">
+        <div class="ic ic-pink">🌍</div>
+        <h4>Built to grow with you</h4>
+        <p>Designed to scale city by city, so more families can find care close to home.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="scallop" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,0 H1200 V20 Q1185,40 1170,20 Q1155,0 1140,20 Q1125,40 1110,20 Q1095,0 1080,20 Q1065,40 1050,20 Q1035,0 1020,20 Q1005,40 990,20 Q975,0 960,20 Q945,40 930,20 Q915,0 900,20 Q885,40 870,20 Q855,0 840,20 Q825,40 810,20 Q795,0 780,20 Q765,40 750,20 Q735,0 720,20 Q705,40 690,20 Q675,0 660,20 Q645,40 630,20 Q615,0 600,20 Q585,40 570,20 Q555,0 540,20 Q525,40 510,20 Q495,0 480,20 Q465,40 450,20 Q435,0 420,20 Q405,40 390,20 Q375,0 360,20 Q345,40 330,20 Q315,0 300,20 Q285,40 270,20 Q255,0 240,20 Q225,40 210,20 Q195,0 180,20 Q165,40 150,20 Q135,0 120,20 Q105,40 90,20 Q75,0 60,20 Q45,40 30,20 Q15,0 0,20 Z" fill="#F7CFDD"/></svg>
+
+<!-- FEATURES / TABS -->
+<section id="features" class="section-pink">
+  <div class="wrap">
+    <span class="kicker">🧸 Made for everyone at the table</span>
+    <h2 class="section-title">One platform, three cozy corners</h2>
+    <p class="section-sub">Whichever seat you take — parent, provider, or the friendly admin behind the scenes — Little Steps has a corner made for you.</p>
+
+    <div class="audience-tabs">
+      <button class="tab-btn active" data-tab="parent">👪 Parents</button>
+      <button class="tab-btn" data-tab="provider">🏫 Providers</button>
+      <button class="tab-btn" data-tab="admin">🗂️ Admin</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-parent">
+      <div class="cards">
+        <div class="card"><div class="ic ic-blue">🔐</div><h4>Sign up in a snap</h4><p>Secure registration and login, no fuss.</p></div>
+        <div class="card"><div class="ic ic-pink">📍</div><h4>Search nearby</h4><p>Find daycares and crèches close to home, filtered by age group, timing and pricing.</p></div>
+        <div class="card"><div class="ic ic-honey">🖼️</div><h4>See the whole picture</h4><p>Photos, caregiver profiles, safety measures and certifications, all in one place.</p></div>
+        <div class="card" id="bookSlotCard" style="cursor:pointer;"><div class="ic ic-green">🗓️</div><h4>Book your slot</h4><p>Hourly, daily or monthly — reserve childcare in a few taps.</p></div>
+        <div class="card"><div class="ic ic-blue">🔔</div><h4>Stay in the loop</h4><p>Booking history and notifications keep you always up to date.</p></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-provider">
+      <div class="cards">
+        <div class="card"><div class="ic ic-green">✅</div><h4>Get verified</h4><p>Register your center and complete a simple verification process.</p></div>
+        <div class="card"><div class="ic ic-blue">🧾</div><h4>Manage everything</h4><p>Center details, caregiver profiles, and availability slots — all from one dashboard.</p></div>
+        <div class="card"><div class="ic ic-honey">💰</div><h4>Set your own plans</h4><p>Offer hourly, daily and monthly pricing that fits how you run your center.</p></div>
+        <div class="card"><div class="ic ic-pink">📥</div><h4>Handle requests with ease</h4><p>Accept or decline bookings, and manage capacity without the guesswork.</p></div>
+        <div class="card"><div class="ic ic-blue">📈</div><h4>Watch your growth</h4><p>Track earnings and booking analytics as your center grows.</p></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-admin">
+      <div class="cards">
+        <div class="card"><div class="ic ic-pink">🙋</div><h4>Approve with confidence</h4><p>Review and approve parents and childcare providers joining the platform.</p></div>
+        <div class="card"><div class="ic ic-honey">📄</div><h4>Verify the details</h4><p>Check documents and certifications before anyone goes live.</p></div>
+        <div class="card"><div class="ic ic-green">🏷️</div><h4>Keep things tidy</h4><p>Manage service categories and age groups across the platform.</p></div>
+        <div class="card"><div class="ic ic-blue">⚖️</div><h4>Watch over bookings</h4><p>Monitor bookings and step in on disputes when needed.</p></div>
+        <div class="card"><div class="ic ic-pink">📊</div><h4>See the bigger picture</h4><p>Platform analytics, reports, and safety policy management, all in view.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="scallop" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,0 H1200 V20 Q1185,40 1170,20 Q1155,0 1140,20 Q1125,40 1110,20 Q1095,0 1080,20 Q1065,40 1050,20 Q1035,0 1020,20 Q1005,40 990,20 Q975,0 960,20 Q945,40 930,20 Q915,0 900,20 Q885,40 870,20 Q855,0 840,20 Q825,40 810,20 Q795,0 780,20 Q765,40 750,20 Q735,0 720,20 Q705,40 690,20 Q675,0 660,20 Q645,40 630,20 Q615,0 600,20 Q585,40 570,20 Q555,0 540,20 Q525,40 510,20 Q495,0 480,20 Q465,40 450,20 Q435,0 420,20 Q405,40 390,20 Q375,0 360,20 Q345,40 330,20 Q315,0 300,20 Q285,40 270,20 Q255,0 240,20 Q225,40 210,20 Q195,0 180,20 Q165,40 150,20 Q135,0 120,20 Q105,40 90,20 Q75,0 60,20 Q45,40 30,20 Q15,0 0,20 Z" fill="#FBF5E8"/></svg>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section-paper">
+  <div class="wrap">
+    <span class="kicker">🐾 The path to care</span>
+    <h2 class="section-title">From "I need help" to "all booked," in a few gentle steps</h2>
+    <div class="path-wrap">
+      <div class="path-line"></div>
+      <div class="path-steps">
+        <div class="stone"><div class="num">1</div><p>Visit &amp; sign in</p></div>
+        <div class="stone"><div class="num">2</div><p>Search nearby childcare</p></div>
+        <div class="stone"><div class="num">3</div><p>Filter by age, timing &amp; price</p></div>
+        <div class="stone"><div class="num">4</div><p>Pick a slot or plan &amp; book</p></div>
+        <div class="stone"><div class="num">5</div><p>Get confirmed &amp; share feedback</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="scallop" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,0 H1200 V20 Q1185,40 1170,20 Q1155,0 1140,20 Q1125,40 1110,20 Q1095,0 1080,20 Q1065,40 1050,20 Q1035,0 1020,20 Q1005,40 990,20 Q975,0 960,20 Q945,40 930,20 Q915,0 900,20 Q885,40 870,20 Q855,0 840,20 Q825,40 810,20 Q795,0 780,20 Q765,40 750,20 Q735,0 720,20 Q705,40 690,20 Q675,0 660,20 Q645,40 630,20 Q615,0 600,20 Q585,40 570,20 Q555,0 540,20 Q525,40 510,20 Q495,0 480,20 Q465,40 450,20 Q435,0 420,20 Q405,40 390,20 Q375,0 360,20 Q345,40 330,20 Q315,0 300,20 Q285,40 270,20 Q255,0 240,20 Q225,40 210,20 Q195,0 180,20 Q165,40 150,20 Q135,0 120,20 Q105,40 90,20 Q75,0 60,20 Q45,40 30,20 Q15,0 0,20 Z" fill="#C6E4C4"/></svg>
+
+<!-- TRUST -->
+<section id="trust" class="section-meadow">
+  <div class="wrap">
+    <span class="kicker">🌳 Rooted in trust</span>
+    <h2 class="section-title">Safety isn't a feature here — it's the foundation</h2>
+    <p class="section-sub">Secure logins, encrypted data and role-based access sit quietly behind every booking, so the only thing you have to think about is your little one.</p>
+    <div class="cards">
+      <div class="card"><div class="ic ic-blue">🔒</div><h4>Secure by design</h4><p>Encrypted data and role-based access for parents, providers and admins alike.</p></div>
+      <div class="card"><div class="ic ic-honey">⚡</div><h4>Fast &amp; friendly</h4><p>A simple, mobile-first experience that loads in under 3 seconds.</p></div>
+      <div class="card"><div class="ic ic-pink">🎯</div><h4>Accurate, always</h4><p>Live availability tracking means no overbooked centers and no surprises.</p></div>
+    </div>
+  </div>
+</section>
+
+<svg class="scallop" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,0 H1200 V20 Q1185,40 1170,20 Q1155,0 1140,20 Q1125,40 1110,20 Q1095,0 1080,20 Q1065,40 1050,20 Q1035,0 1020,20 Q1005,40 990,20 Q975,0 960,20 Q945,40 930,20 Q915,0 900,20 Q885,40 870,20 Q855,0 840,20 Q825,40 810,20 Q795,0 780,20 Q765,40 750,20 Q735,0 720,20 Q705,40 690,20 Q675,0 660,20 Q645,40 630,20 Q615,0 600,20 Q585,40 570,20 Q555,0 540,20 Q525,40 510,20 Q495,0 480,20 Q465,40 450,20 Q435,0 420,20 Q405,40 390,20 Q375,0 360,20 Q345,40 330,20 Q315,0 300,20 Q285,40 270,20 Q255,0 240,20 Q225,40 210,20 Q195,0 180,20 Q165,40 150,20 Q135,0 120,20 Q105,40 90,20 Q75,0 60,20 Q45,40 30,20 Q15,0 0,20 Z" fill="#FBF5E8"/></svg>
+
+<!-- IMPACT -->
+<section class="section-paper">
+  <div class="wrap">
+    <span class="kicker">🌈 What changes</span>
+    <h2 class="section-title">The ripple effect of a trusted childcare corner</h2>
+    <div class="impact-grid">
+      <div class="impact-card"><div class="emoji">🧡</div><p>Safer, more reliable childcare access</p></div>
+      <div class="impact-card"><div class="emoji">😌</div><p>Less stress for working parents</p></div>
+      <div class="impact-card"><div class="emoji">🏫</div><p>Better use of daycare infrastructure</p></div>
+      <div class="impact-card"><div class="emoji">🌟</div><p>A digitized, transparent childcare ecosystem</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-paper" style="padding-top:0;">
+  <div class="wrap">
+    <div class="cta-band">
+      <div class="bunting">
+        <div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div>
+      </div>
+      <h2>Ready to take the next little step?</h2>
+      <p>Join the families and centers building a warmer, more reliable way to find childcare — day or night.</p>
+      <button class="btn-primary" id="ctaGetStartedBtn">Get started, it's free</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">
+      <svg class="pot" viewBox="0 0 48 48" fill="none">
+        <path d="M14 20h20l-2 20a4 4 0 0 1-4 3.6H20a4 4 0 0 1-4-3.6L14 20Z" fill="#EAAE4D"/>
+        <ellipse cx="24" cy="20" rx="10" ry="3.2" fill="#D4922E"/>
+      </svg>
+      Little Steps
+    </div>
+    <p>Trusted 24×7 childcare, one gentle step at a time. 🍯</p>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authOverlay">
+  <div class="modal-card">
+    <button class="modal-close" data-close="authOverlay" aria-label="Close">✕</button>
+    <h3>🍯 Welcome back</h3>
+    <p class="modal-sub">Log in or create an account to book childcare.</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-authtab="login" type="button">Log in</button>
+      <button class="modal-tab" data-authtab="signup" type="button">Sign up</button>
+    </div>
+
+    <form id="loginForm" class="modal-form">
+      <label>Email
+        <input type="email" id="loginEmail" required placeholder="you@example.com" autocomplete="email">
+      </label>
+      <label>Password
+        <input type="password" id="loginPassword" required placeholder="••••••••" minlength="6" autocomplete="current-password">
+      </label>
+      <p class="modal-error" id="loginError"></p>
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Log in</button>
+    </form>
+
+    <form id="signupForm" class="modal-form" style="display:none;">
+      <label>Full name
+        <input type="text" id="signupName" required placeholder="Jane Doe" autocomplete="name">
+      </label>
+      <label>Email
+        <input type="email" id="signupEmail" required placeholder="you@example.com" autocomplete="email">
+      </label>
+      <label>Password
+        <input type="password" id="signupPassword" required placeholder="At least 6 characters" minlength="6" autocomplete="new-password">
+      </label>
+      <p class="modal-error" id="signupError"></p>
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Create account</button>
+    </form>
+
+    <p class="modal-hint">Demo only — accounts and bookings live in this browser tab and reset on refresh. No data is sent anywhere.</p>
+  </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="bookingOverlay">
+  <div class="modal-card">
+    <button class="modal-close" data-close="bookingOverlay" aria-label="Close">✕</button>
+    <h3>🗓️ Book a caregiver</h3>
+    <p class="modal-sub">Signed in as <strong id="bookingUserName"></strong></p>
+
+    <form id="bookingForm" class="modal-form">
+      <label>Choose a caregiver / center
+        <select id="bookingCaregiver" required>
+          <option value="">Select one…</option>
+          <option>Sunshine Crèche — Koregaon Park</option>
+          <option>Little Sprouts Daycare — Baner</option>
+          <option>Priya M. (Home Caregiver) — Kothrud</option>
+          <option>Rainbow Nest Daycare — Viman Nagar</option>
+        </select>
+      </label>
+      <div class="modal-row">
+        <label>Date
+          <input type="date" id="bookingDate" required>
+        </label>
+        <label>Time
+          <input type="time" id="bookingTime" required>
+        </label>
+      </div>
+      <label>Plan
+        <select id="bookingPlan">
+          <option value="hourly">Hourly</option>
+          <option value="daily">Daily</option>
+          <option value="monthly">Monthly</option>
+        </select>
+      </label>
+      <label>Notes for the caregiver (optional)
+        <textarea id="bookingNotes" rows="2" placeholder="Allergies, nap schedule, pickup instructions…"></textarea>
+      </label>
+      <p class="modal-error" id="bookingError"></p>
+      <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Confirm booking</button>
+    </form>
+
+    <div id="bookingConfirmation" style="display:none;"></div>
+    <div id="myBookings"></div>
+  </div>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  /* ---------- LOGIN / SIGNUP / BOOKING (front-end demo) ---------- */
+  (function(){
+    const users = {};      // email -> { name, password }  (in-memory, this session only)
+    const bookings = [];   // array of booking objects for the current session
+    let currentUser = null;
+
+    const authOverlay = document.getElementById('authOverlay');
+    const bookingOverlay = document.getElementById('bookingOverlay');
+
+    function openModal(el){ el.classList.add('open'); }
+    function closeModal(el){ el.classList.remove('open'); }
+
+    document.querySelectorAll('[data-close]').forEach(btn=>{
+      btn.addEventListener('click', ()=> closeModal(document.getElementById(btn.dataset.close)));
+    });
+    [authOverlay, bookingOverlay].forEach(ov=>{
+      ov.addEventListener('click', e=>{ if(e.target === ov) closeModal(ov); });
+    });
+    document.addEventListener('keydown', e=>{
+      if(e.key === 'Escape'){ closeModal(authOverlay); closeModal(bookingOverlay); }
+    });
+
+    // Toggle between login / signup tabs
+    document.querySelectorAll('[data-authtab]').forEach(tab=>{
+      tab.addEventListener('click', ()=>{
+        document.querySelectorAll('[data-authtab]').forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active');
+        const isLogin = tab.dataset.authtab === 'login';
+        document.getElementById('loginForm').style.display = isLogin ? 'flex' : 'none';
+        document.getElementById('signupForm').style.display = isLogin ? 'none' : 'flex';
+        document.getElementById('loginError').textContent = '';
+        document.getElementById('signupError').textContent = '';
+      });
+    });
+
+    function updateNav(){
+      const greeting = document.getElementById('navGreeting');
+      const loginBtn = document.getElementById('loginNavBtn');
+      const logoutBtn = document.getElementById('logoutNavBtn');
+      if(currentUser){
+        greeting.style.display = 'inline';
+        greeting.textContent = 'Hi, ' + currentUser.name.split(' ')[0] + ' 👋';
+        loginBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+      } else {
+        greeting.style.display = 'none';
+        loginBtn.style.display = 'inline-block';
+        logoutBtn.style.display = 'none';
+      }
+    }
+
+    document.getElementById('loginNavBtn').addEventListener('click', ()=> openModal(authOverlay));
+    document.getElementById('logoutNavBtn').addEventListener('click', ()=>{
+      currentUser = null;
+      updateNav();
+    });
+
+    // Any "find care / book" style entry point: require login first, then open booking
+    function handleBookIntent(){
+      if(currentUser){
+        openBookingModal();
+      } else {
+        authOverlay.dataset.pendingBooking = '1';
+        openModal(authOverlay);
+      }
+    }
+    ['findCareBtn','heroFindCaregiverBtn','ctaGetStartedBtn','bookSlotCard'].forEach(id=>{
+      const el = document.getElementById(id);
+      if(el) el.addEventListener('click', handleBookIntent);
+    });
+
+    function openBookingModal(){
+      document.getElementById('bookingUserName').textContent = currentUser.name;
+      document.getElementById('bookingForm').reset();
+      document.getElementById('bookingForm').style.display = 'flex';
+      document.getElementById('bookingConfirmation').style.display = 'none';
+      document.getElementById('bookingError').textContent = '';
+      renderMyBookings();
+      openModal(bookingOverlay);
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPassword').value;
+      const errorEl = document.getElementById('loginError');
+      const user = users[email];
+      if(!user || user.password !== pass){
+        errorEl.textContent = 'No matching account, or the password is incorrect.';
+        return;
+      }
+      errorEl.textContent = '';
+      currentUser = { email, name: user.name };
+      updateNav();
+      closeModal(authOverlay);
+      document.getElementById('loginForm').reset();
+      if(authOverlay.dataset.pendingBooking){
+        delete authOverlay.dataset.pendingBooking;
+        openBookingModal();
+      }
+    });
+
+    document.getElementById('signupForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('signupPassword').value;
+      const errorEl = document.getElementById('signupError');
+      if(!name){
+        errorEl.textContent = 'Please enter your name.';
+        return;
+      }
+      if(users[email]){
+        errorEl.textContent = 'An account with that email already exists — try logging in instead.';
+        return;
+      }
+      if(pass.length < 6){
+        errorEl.textContent = 'Password should be at least 6 characters.';
+        return;
+      }
+      errorEl.textContent = '';
+      users[email] = { name, password: pass };
+      currentUser = { email, name };
+      updateNav();
+      closeModal(authOverlay);
+      document.getElementById('signupForm').reset();
+      if(authOverlay.dataset.pendingBooking){
+        delete authOverlay.dataset.pendingBooking;
+        openBookingModal();
+      }
+    });
+
+    document.getElementById('bookingForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      const caregiver = document.getElementById('bookingCaregiver').value;
+      const date = document.getElementById('bookingDate').value;
+      const time = document.getElementById('bookingTime').value;
+      const plan = document.getElementById('bookingPlan').value;
+      const notes = document.getElementById('bookingNotes').value.trim();
+      const errorEl = document.getElementById('bookingError');
+
+      if(!caregiver || !date || !time){
+        errorEl.textContent = 'Please choose a caregiver, date and time.';
+        return;
+      }
+      errorEl.textContent = '';
+
+      bookings.push({ caregiver, date, time, plan, notes, id: Date.now() });
+
+      document.getElementById('bookingForm').style.display = 'none';
+      const conf = document.getElementById('bookingConfirmation');
+      conf.style.display = 'block';
+      conf.innerHTML = '<div class="confirm-box">🎉 Booked! ' + caregiver + ' on ' + date + ' at ' + time + ' (' + plan + ' plan).</div>';
+      renderMyBookings();
+    });
+
+    function renderMyBookings(){
+      const wrap = document.getElementById('myBookings');
+      if(!bookings.length){ wrap.innerHTML = ''; return; }
+      wrap.innerHTML = '<div class="mybookings-title">Your bookings this session</div>' +
+        bookings.map(b => '<div class="booking-item">' + b.caregiver + ' — ' + b.date + ' at ' + b.time + ' (' + b.plan + ')</div>').join('');
+    }
+
+    updateNav();
+  })();
+</script>
+</body>
+</html>
